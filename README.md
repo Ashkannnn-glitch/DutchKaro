@@ -9,3 +9,10 @@ The first participant is the payer. Any remaining paise go to participants in li
 Limits trigger once on crossing from below, including equality. Evaluate payables and receivables independently.
 The Android client and backend are planned. No banking, storage or messaging integration exists yet.
 Before publishing, choose a license, enable private vulnerability reporting and review the staged files.
+
+## License
+
+DutchKaro is licensed under the GNU Affero General Public License v3.0 only.
+SPDX-License-Identifier: AGPL-3.0-only
+
+See the LICENSE file for details.
