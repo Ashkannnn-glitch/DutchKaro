@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:label="DutchKaro Preview" android:theme="@style/AppTheme"
+        android:icon="@drawable/mark" android:allowBackup="false" android:usesCleartextTraffic="false">
+        <activity android:name="app.dutchkaro.ledger.MainActivity" android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

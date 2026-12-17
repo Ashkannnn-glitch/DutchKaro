@@ -2,7 +2,7 @@
 
 DutchKaro is an expense tracker and bill-splitting project for people who share meals, groceries and everyday costs. The goal is to answer two questions together — **how much do I owe, and what was it for?**
 
-**Project status** — This repository contains a runnable JavaScript demo and tests for equal splits and balance alerts. The Android app, hosted website and live payments are still in development. There is no installable APK yet.
+**Project status** — Try the [offline Android preview](apps/android/README.md) or run the JavaScript calculation demo below. The Android client supports personal expenses, equal splits, quantities, selected participants, fixed amounts and per-friend history. Use sample data only. Live payments and the hosted website are still planned.
 
 ## Run the demo
 
