@@ -4,7 +4,8 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -12,3 +13,18 @@ jobs:
       - run: node --test apps/web/split.test.mjs
       - name: Reject tracked files covered by ignore rules
         run: test -z "$(git ls-files -ci --exclude-standard)"
+      - name: Verify Gradle wrapper 9.3.1
+        working-directory: apps/android
+        run: |
+          echo "b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13  gradle/wrapper/gradle-wrapper.jar" | sha256sum --check -
+      - name: Test Kotlin ledger and build Android debug APK
+        working-directory: apps/android
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          if [[ ! -f "$ANDROID_HOME/platforms/android-36/android.jar" || ! -d "$ANDROID_HOME/build-tools/36.0.0" ]]; then
+            sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          fi
+          ./gradlew --no-daemon --max-workers 4 :app:testDebugUnitTest :app:assembleDebug
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          test -s app/build/test-results/testDebugUnitTest/TEST-app.dutchkaro.ledger.LedgerTest.xml
