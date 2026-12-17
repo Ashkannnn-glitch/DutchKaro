@@ -12,7 +12,7 @@ fun paise(input: String): Long {
     return BigDecimal(value).movePointRight(2).longValueExact()
 }
 
-fun rupees(p: Long): String = "₹" + NumberFormat.getNumberInstance(Locale("en", "IN")).apply {
+fun rupees(p: Long): String = "₹" + NumberFormat.getNumberInstance(Locale.forLanguageTag("en-IN")).apply {
     minimumFractionDigits = if (p % 100 == 0L) 0 else 2
     maximumFractionDigits = 2
 }.format(BigDecimal.valueOf(p, 2))

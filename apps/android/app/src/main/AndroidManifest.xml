@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:label="DutchKaro Preview" android:theme="@style/AppTheme"
+    <application android:fullBackupContent="@xml/backup_rules" android:dataExtractionRules="@xml/data_extraction_rules" android:label="DutchKaro Preview" android:theme="@style/AppTheme"
         android:icon="@drawable/mark" android:allowBackup="false" android:usesCleartextTraffic="false">
         <activity android:name="app.dutchkaro.ledger.MainActivity" android:exported="true"
             android:windowSoftInputMode="adjustResize">

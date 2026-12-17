@@ -1,6 +1,7 @@
 package app.dutchkaro.ledger
 
-import android.app.Activity
+import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
 import android.app.AlertDialog
 import android.content.res.Configuration
 import android.graphics.Color
@@ -19,15 +20,28 @@ import java.time.format.DateTimeFormatter
 import java.util.concurrent.Executors
 import kotlin.math.roundToInt
 
-class MainActivity : Activity() {
+class MainActivity : ComponentActivity() {
     private val worker = Executors.newSingleThreadExecutor()
     private val vault by lazy { Vault(this) }
     private lateinit var page: LinearLayout
     private lateinit var scroller: ScrollView
     private var bills = emptyList<Bill>()
     private var dark = false
+    private val navigateBack = object : OnBackPressedCallback(true) {
+        override fun handleOnBackPressed() {
+            if (!busy) back?.invoke()
+        }
+    }
     private var busy = true
+        set(value) {
+            field = value
+            navigateBack.isEnabled = value || back != null
+        }
     private var back: (() -> Unit)? = null
+        set(value) {
+            field = value
+            navigateBack.isEnabled = busy || value != null
+        }
     private var tab = 0
     private val displayDate = DateTimeFormatter.ofPattern("d MMM yyyy")
     private fun color(light: String, night: String) = Color.parseColor(if (dark) night else light)
@@ -120,7 +134,7 @@ class MainActivity : Activity() {
     }
     private fun screen(title: String, previous: (() -> Unit)? = null) {
         back = previous
-        window.decorView.systemUiVisibility = if (dark) 0 else View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+        androidx.core.view.WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = !dark
         scroller = ScrollView(this).apply {
             setBackgroundColor(bg)
             isFillViewport = true
@@ -135,8 +149,9 @@ class MainActivity : Activity() {
         scroller.addView(page, ViewGroup.LayoutParams(-1, -2))
         setContentView(scroller)
     }
-    override fun onCreate(state: Bundle?) {
-        super.onCreate(state)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        onBackPressedDispatcher.addCallback(this, navigateBack)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         dark = getPreferences(0).getBoolean("night",
             resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES)
@@ -176,10 +191,6 @@ class MainActivity : Activity() {
         }
     }
     override fun onDestroy() { worker.shutdown(); super.onDestroy() }
-    @Deprecated("Legacy navigation for the preview")
-    override fun onBackPressed() {
-        if (!busy) back?.invoke() ?: finish()
-    }
     private fun home() {
         screen("DutchKaro")
         with(page) {
